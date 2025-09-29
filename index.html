@@ -1,15 +1,31 @@
-<!-- index.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Game of Thrones Books</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GOT Books</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+    h1 { margin-bottom: 0.5rem; }
+    #book-list { padding-left: 1.25rem; }
+    #book-list li { margin: 0.25rem 0; }
+  </style>
 </head>
 <body>
-  <main>
+  <h1>Game of Thrones Books</h1>
+  <ul id="book-list"></ul>
 
-  </main>
-  <script src="index.js"></script>
+  <script src="./index.js" defer></script>
+  <script>
+    // Requirements say: when index.html loads, call fetchBooks().
+    // Using DOMContentLoaded keeps it clean and test-friendly.
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.fetchBooks !== 'function') {
+        console.error('fetchBooks is not available on window.');
+      } else {
+        window.fetchBooks();
+      }
+    });
+  </script>
 </body>
 </html>
